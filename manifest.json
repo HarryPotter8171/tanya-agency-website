@@ -1,0 +1,27 @@
+{
+  "name": "Tanya Agency — Wholesale Distribution",
+  "short_name": "Tanya Agency",
+  "description": "Wholesale distribution of Coca-Cola, Red Bull & Trimurti building products in Sidhpura, Kasganj, Uttar Pradesh.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#c90000",
+  "theme_color": "#d40000",
+  "lang": "en-IN",
+  "categories": ["business", "shopping"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

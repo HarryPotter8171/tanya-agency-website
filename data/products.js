@@ -23,6 +23,22 @@ window.TANYA_CONFIG = {
   // Add a dedicated business email later (e.g. "sales@yourdomain.com") to show it automatically.
   email: "",
   mapsUrl: "https://maps.app.goo.gl/rcnekM3DYBApqjBEA?g_st=ac",
+  mapsEmbedUrl:
+    "https://maps.google.com/maps?q=PR+Inter+College+Amanpur+Road+Sidhpura+Kasganj+Uttar+Pradesh+207246&t=&z=15&ie=UTF8&iwloc=&output=embed",
+  /**
+   * Editable Top Announcement Strip
+   * Set `enabled: false` anytime to hide the bar without touching HTML.
+   */
+  announcement: {
+    enabled: true,
+    textEn:
+      "Daily wholesale & event bulk orders open (8 AM – 8 PM) across Sidhpura, Kasganj & nearby markets.",
+    textHi:
+      "सिढ़पुरा, कासगंज व आसपास के बाजारों में थोक व शादी/इवेंट बल्क ऑर्डर रोज़ सुबह 8 से रात 8 बजे तक खुले हैं।",
+    ctaEn: "Build Order List",
+    ctaHi: "ऑर्डर लिस्ट बनाएं",
+    ctaTarget: "#products",
+  },
   address: {
     street: "Amanpur Road, near PR Inter College",
     locality: "Sidhpura",
@@ -35,6 +51,8 @@ window.TANYA_CONFIG = {
     fullHi: "अमनपुर रोड, पी.आर. इंटर कॉलेज के पास, सिढ़पुरा, कासगंज, उ.प्र. - 207246",
   },
   hours: {
+    openHourIST: 8,
+    closeHourIST: 20,
     en: "Monday - Sunday, 8:00 AM - 8:00 PM",
     hi: "सोमवार - रविवार, सुबह 8:00 बजे - रात 8:00 बजे",
   },
