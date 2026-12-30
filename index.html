@@ -3,451 +3,405 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tanya Agency | Coca-Cola, Red Bull & Trimurti Distributor in Sidhpura</title>
-  <meta name="description" content="Tanya Agency is a wholesale distribution business in Sidhpura, Kasganj, Uttar Pradesh, associated with Coca-Cola distribution for 25 years and Trimurti products for 6 years. We also distribute Red Bull and serve retailers and businesses in nearby areas.">
+  <title>Tanya Agency | Coca-Cola, Red Bull &amp; Trimurti Wholesale Distributor, Sidhpura</title>
+
+  <!-- Primary Local SEO Meta Tags -->
+  <meta name="description" content="Tanya Agency, Amanpur Road, Sidhpura, Kasganj (UP 207246) — wholesale distributor of Coca-Cola beverages (25 years), Red Bull (2026), and Trimurti building materials (6 years). Serving retailers, food outlets, events, contractors &amp; hardware stores across Sidhpura, Kasganj, Patiyali, Ganjdundwara, Sahawar &amp; Amanpur.">
+  <meta name="keywords" content="Tanya Agency Sidhpura, wholesale distributor Kasganj, Coca-Cola distributor Sidhpura, Red Bull wholesale Kasganj, Trimurti wall putty POP white cement tile adhesive Sidhpura, cold drink wholesaler Patiyali Ganjdundwara Sahawar Amanpur, building materials wholesale UP 207246">
+  <meta name="author" content="Tanya Agency">
+  <meta name="robots" content="index, follow">
+  <meta name="geo.region" content="IN-UP">
+  <meta name="geo.placename" content="Sidhpura, Kasganj">
   <meta name="theme-color" content="#d40000">
-  <link rel="icon" href="logo.png">
+  <link rel="canonical" href="https://tanya-agency-website.vercel.app/">
+  <link rel="icon" href="logo.png" type="image/jpeg">
+  <link rel="apple-touch-icon" href="logo.png">
+
+  <!-- Open Graph / WhatsApp Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tanya Agency">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:url" content="https://tanya-agency-website.vercel.app/">
+  <meta property="og:title" content="Tanya Agency | Coca-Cola, Red Bull &amp; Trimurti Wholesale — Sidhpura, Kasganj">
+  <meta property="og:description" content="25 years Coca-Cola • Red Bull (2026) • 6 years Trimurti building products. Open daily 8 AM – 8 PM. Call or WhatsApp 9557495828 for wholesale rates &amp; availability.">
+  <meta property="og:image" content="https://tanya-agency-website.vercel.app/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tanya Agency — Wholesale Distributor in Sidhpura, Kasganj">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tanya Agency | Wholesale Distributor — Sidhpura, Kasganj">
+  <meta name="twitter:description" content="Wholesale supply of Coca-Cola, Red Bull &amp; Trimurti building products across Sidhpura, Kasganj, Patiyali, Ganjdundwara, Sahawar &amp; Amanpur.">
+  <meta name="twitter:image" content="https://tanya-agency-website.vercel.app/assets/og-preview.jpg">
+
+  <!-- Devanagari Webfont (lightweight swap for crisp Hindi text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .product-list span,.single-product{cursor:pointer;transition:transform .2s ease,background .2s ease}
-    .product-section{position:relative;overflow:hidden}
-    .brand-watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(82%,1050px);height:auto;max-height:78%;object-fit:contain;opacity:.25;pointer-events:none;z-index:0}
-    .brand-watermark.coca{filter:brightness(0) invert(1);opacity:.56}
-    .brand-watermark.redbull{filter:none;opacity:.52}
-    .brand-watermark.trimurti{filter:none;opacity:.52}
-    .product-section .section-inner{position:relative;z-index:1}
-    @media(max-width:700px){.brand-watermark{width:92%;max-height:72%;opacity:.20}.brand-watermark.coca{opacity:.44}.brand-watermark.redbull,.brand-watermark.trimurti{opacity:.42}}
-    .product-list span:hover,.single-product:hover{transform:translateY(-2px)}
-    .product-list span:focus-visible,.single-product:focus-visible{outline:3px solid rgba(255,255,255,.8);outline-offset:3px}
-    .product-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.68)}
-    .product-modal.open{display:flex}
-    .product-modal-card{width:min(560px,100%);background:#fff;border-radius:20px;box-shadow:0 25px 80px rgba(0,0,0,.35);padding:30px;position:relative;color:#171717;animation:modalIn .18s ease-out}
-    .product-modal-card h2{margin:0 40px 10px 0;font-size:30px;line-height:1.15}
-    .product-modal-card p{margin:0 0 22px;line-height:1.65;color:#4b4b4b}
-    .product-modal-close{position:absolute;right:14px;top:12px;width:42px;height:42px;border:0;border-radius:50%;background:#f2f2f2;font-size:27px;cursor:pointer;line-height:1}
-    .product-modal-actions{display:flex;gap:10px;flex-wrap:wrap}
-    .product-modal-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-    .product-modal-note{font-size:13px!important;color:#777!important;margin-top:16px!important;margin-bottom:0!important}
-    .product-modal-image{width:100%;height:250px;object-fit:contain;background:#f7f7f7;border-radius:14px;margin:0 0 20px;padding:12px;display:block}
-    .product-list span[data-product],.single-product[data-product]{display:inline-flex!important;align-items:center;gap:10px}.clickable-card[data-product]{display:block!important;text-align:center!important}
-    [data-product] .product-thumb{width:48px;height:48px;object-fit:contain;background:rgba(255,255,255,.96);border-radius:10px;padding:3px;flex:0 0 48px}
-    .clickable-card .card-product-image{display:block;width:100%;height:140px;object-fit:contain;background:#f7f7f7;border-radius:14px;margin-bottom:18px;padding:10px}
-    .single-product .product-thumb{width:80px;height:80px;flex-basis:80px}
-    @media(max-width:600px){.product-modal-image{height:210px}.single-product .product-thumb{width:64px;height:64px;flex-basis:64px}}
-    @keyframes modalIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-    @media(max-width:600px){.product-modal-card{padding:24px 20px;border-radius:16px}.product-modal-card h2{font-size:25px}.product-modal-actions{flex-direction:column}.product-modal-actions a{width:100%}}
 
-
-    .individual-products-heading{text-align:center;margin:42px 0 18px}
-    .individual-products-heading h3{font-size:30px;margin:6px 0 0}
-    .individual-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1100px;margin:0 auto}
-    .individual-products .product-item{min-height:145px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.07);cursor:pointer;text-align:center;font-weight:700;transition:transform .25s ease,box-shadow .25s ease}
-    .individual-products .product-item:hover{transform:translateY(-7px);box-shadow:0 18px 38px rgba(0,0,0,.13)}
-    .individual-products .product-thumb{width:82px;height:82px;flex:0 0 82px;object-fit:contain;background:#f7f7f7;border-radius:12px;padding:5px}
-    @media(max-width:900px){.individual-products{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:650px){.individual-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.individual-products .product-item{min-height:130px;padding:14px 10px}.individual-products .product-thumb{width:68px;height:68px;flex-basis:68px}.individual-products-heading h3{font-size:25px}}
-
-    .cards .clickable-card h3{margin:0 0 8px!important;line-height:1.2!important;text-align:center!important}
-    .cards .clickable-card .category-description{display:block!important;margin:0 auto!important;max-width:92%!important;line-height:1.55!important;text-align:center!important}
-    .cards .clickable-card .card-product-image{flex:none!important}
-
-    .products-cta{text-align:center;margin:34px auto 0;max-width:900px;padding:22px 20px;border-radius:18px;background:linear-gradient(135deg,#fafafa,#f3f3f3);border:1px solid rgba(0,0,0,.07)}
-    .products-cta p{margin:0 0 14px;font-weight:700;color:#222}
-    .products-cta-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-    .products-cta-actions .btn{text-decoration:none}
-    @media(max-width:600px){.products-cta{padding:18px 14px}.products-cta-actions{flex-direction:column}.products-cta-actions .btn{width:100%}}
-
-    /* Premium scroll animations */
-    html{scroll-behavior:smooth}
-    body{overflow-x:hidden}
-    .nav{transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s ease}
-    .nav.scrolled{background:rgba(190,0,0,.94)!important;box-shadow:0 10px 30px rgba(0,0,0,.16);backdrop-filter:blur(10px)}
-    .hero-copy,.trust>div,.section>div,.section>p,.product-section .section-inner>div,.contact>div,.cards .clickable-card{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-    .product-section .section-inner>div{opacity:1;transform:none}
-    .hero-copy{opacity:1;transform:none;animation:heroIn 1s cubic-bezier(.2,.7,.2,1) both}
-    .trust>div:nth-child(2),.cards .clickable-card:nth-child(2){transition-delay:.08s}
-    .trust>div:nth-child(3),.cards .clickable-card:nth-child(3){transition-delay:.16s}
-    .trust>div:nth-child(4){transition-delay:.24s}
-    .reveal.in-view{opacity:1;transform:none}
-    .product-section .brand-watermark{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
-    .product-section.in-view .brand-watermark{transform:translate(-50%,-50%) scale(1.04)}
-    .product-list span,.single-product{transition:transform .25s ease,background .25s ease,box-shadow .25s ease!important}
-    .product-list span:hover,.single-product:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 12px 30px rgba(0,0,0,.16)}
-    .clickable-card{transition:transform .3s ease,box-shadow .3s ease,opacity .8s ease!important}
-    .clickable-card:hover{transform:translateY(-10px)!important;box-shadow:0 22px 45px rgba(0,0,0,.14)}
-    .clickable-card .card-product-image{transition:transform .45s ease}.company-logo-image{object-fit:contain!important;background:transparent!important;padding:12px!important;height:140px!important;margin:0 auto 16px!important}
-    .clickable-card:hover .card-product-image{transform:scale(1.06)}
-    .stats strong{display:inline-block;min-width:2ch}
-    .hero{position:relative;overflow:hidden}
-    .hero:after{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 75% 30%,rgba(255,255,255,.15),transparent 24%);animation:heroGlow 7s ease-in-out infinite;pointer-events:none}
-    .hero-copy{position:relative;z-index:1}
-    @keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-    @keyframes heroGlow{0%,100%{transform:translate3d(-2%,0,0) scale(1)}50%{transform:translate3d(2%,2%,0) scale(1.08)}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-copy,.hero:after{animation:none}.reveal,.hero-copy,.product-section .brand-watermark{transition:none!important;transform:none!important;opacity:1!important}}
-  </style>
+  <!-- Structured Data: WholesaleStore / LocalBusiness -->
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"WholesaleStore",
-    "name":"Tanya Agency",
-    "description":"Wholesale distribution business serving Sidhpura and nearby areas with Coca-Cola beverages, Red Bull and Trimurti building materials.",
-    "url":"https://tanya-agency-website.vercel.app/",
-    "telephone":"+91-9557495828",
-    "address":{
-      "@type":"PostalAddress",
-      "streetAddress":"Etah-Amanpur Road, near PR Inter College",
-      "addressLocality":"Sidhpura",
-      "addressRegion":"Uttar Pradesh",
-      "postalCode":"207246",
-      "addressCountry":"IN"
-    }
+    "@context": "https://schema.org",
+    "@type": ["WholesaleStore", "LocalBusiness"],
+    "name": "Tanya Agency",
+    "description": "Wholesale distribution of Coca-Cola beverages (25 years), Red Bull Energy Drink (2026), and Trimurti building materials (6 years) serving retailers, food outlets, events, contractors, and hardware stores in Sidhpura and nearby markets of Kasganj, Uttar Pradesh.",
+    "url": "https://tanya-agency-website.vercel.app/",
+    "image": "https://tanya-agency-website.vercel.app/assets/og-preview.jpg",
+    "logo": "https://tanya-agency-website.vercel.app/logo.png",
+    "telephone": "+91-9557495828",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Amanpur Road, near PR Inter College",
+      "addressLocality": "Sidhpura",
+      "addressRegion": "Uttar Pradesh",
+      "postalCode": "207246",
+      "addressCountry": "IN"
+    },
+    "hasMap": "https://maps.app.goo.gl/rcnekM3DYBApqjBEA?g_st=ac",
+    "openingHours": "Mo-Su 08:00-20:00",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "08:00",
+        "closes": "20:00"
+      }
+    ],
+    "areaServed": [
+      { "@type": "City", "name": "Sidhpura" },
+      { "@type": "City", "name": "Kasganj" },
+      { "@type": "City", "name": "Patiyali" },
+      { "@type": "City", "name": "Ganjdundwara" },
+      { "@type": "City", "name": "Sahawar" },
+      { "@type": "City", "name": "Amanpur" }
+    ],
+    "brand": [
+      { "@type": "Brand", "name": "Coca-Cola" },
+      { "@type": "Brand", "name": "Red Bull" },
+      { "@type": "Brand", "name": "Trimurti" }
+    ],
+    "sameAs": [
+      "https://wa.me/919557495828"
+    ]
   }
   </script>
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="#home"><img src="logo.png" alt="Tanya Agency logo"></a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#coca-cola">Coca-Cola</a>
-      <a href="#red-bull">Red Bull</a>
-      <a href="#trimurti">Trimurti</a>
-      <a href="#products">Products</a>
-      <a href="#contact">Contact</a>
+  <a class="skip-link" href="#products">Skip to products</a>
+
+  <header class="nav" id="siteHeader">
+    <a class="brand" href="#home" aria-label="Tanya Agency home">
+      <img src="logo.png" alt="Tanya Agency logo" width="60" height="54">
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#brands" data-i18n="nav.brands">Brands</a>
+      <a href="#products" data-i18n="nav.products">Products</a>
+      <a href="#warehouse" data-i18n="nav.warehouse">Warehouse</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <a class="phone" href="tel:+919557495828">☎ 9557495828</a>
+
+    <div class="nav-actions">
+      <div class="lang-toggle" role="group" aria-label="Switch language" data-i18n-aria="nav.langLabel">
+        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिंदी</button>
+      </div>
+      <a class="phone" href="tel:+919557495828" aria-label="Call Tanya Agency at 9557495828" data-i18n-aria="nav.callAria">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="phone-text">9557495828</span>
+      </a>
+    </div>
   </header>
 
   <main id="home">
+    <!-- Hero -->
     <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">WHOLESALE DISTRIBUTION • SIDHPURA</span>
-        <h1>Tanya Agency</h1>
-        <h2>Coca-Cola, Red Bull &amp; Trimurti Wholesale Distribution</h2>
-        <p>Serving retailers, contractors and businesses in Sidhpura and nearby areas of Kasganj, Uttar Pradesh.</p>
-        <div class="stats">
-          <div><strong>25</strong><span>Years Coca-Cola<br>distribution</span></div>
-          <div><strong>2026</strong><span>Red Bull<br>business started</span></div>
-          <div><strong>6</strong><span>Years Trimurti<br>products</span></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow" data-i18n="hero.eyebrow">WHOLESALE DISTRIBUTION • SIDHPURA, KASGANJ</span>
+          <h1 data-i18n="hero.title">Tanya Agency</h1>
+          <h2 data-i18n="hero.subtitle">Coca-Cola, Red Bull &amp; Trimurti Wholesale Distribution</h2>
+          <p data-i18n="hero.description">Trusted bulk supply for kirana retailers, food outlets &amp; events (Beverages) as well as contractors &amp; hardware stores (Trimurti Building Products) across Sidhpura and nearby markets.</p>
+          <div class="stats">
+            <div>
+              <strong data-count="25">25</strong>
+              <span data-i18n-html="hero.stat1Label">Years Coca-Cola<br>distribution</span>
+            </div>
+            <div>
+              <strong data-count="2026">2026</strong>
+              <span data-i18n-html="hero.stat2Label">Red Bull<br>distribution</span>
+            </div>
+            <div>
+              <strong data-count="6">6</strong>
+              <span data-i18n-html="hero.stat3Label">Years Trimurti<br>products</span>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="tel:+919557495828" data-i18n="hero.callBtn">Call Now</a>
+            <a class="btn whatsapp" href="https://wa.me/919557495828?text=Hello%20Tanya%20Agency%2C%20I%20would%20like%20to%20enquire%20about%20wholesale%20rates%20and%20availability." target="_blank" rel="noopener" data-i18n="hero.whatsappBtn">WhatsApp</a>
+            <a class="btn light" href="https://maps.app.goo.gl/rcnekM3DYBApqjBEA?g_st=ac" target="_blank" rel="noopener" data-i18n="hero.mapsBtn">Google Maps</a>
+            <a class="btn ghost-light" href="#products" data-i18n="hero.browseBtn">Browse Catalog</a>
+          </div>
         </div>
-        <div class="actions">
-          <a class="btn primary" href="tel:+919557495828">Call Now</a>
-          <a class="btn whatsapp" href="https://wa.me/919557495828" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="btn light" href="https://maps.app.goo.gl/rcnekM3DYBApqjBEA?g_st=ac" target="_blank" rel="noopener">Google Maps</a>
+        <div class="hero-badge-card" aria-hidden="true">
+          <img src="logo.png" alt="Tanya Agency — Since 2000" width="260" height="233">
         </div>
       </div>
     </section>
 
-    <section class="trust">
-      <div><b>Wholesale Distribution</b><span>For retailers, contractors &amp; businesses</span></div>
-      <div><b>Wide Product Range</b><span>Beverages &amp; building materials</span></div>
-      <div><b>Genuine Supply</b><span>Established wholesale business</span></div>
-      <div><b>Sidhpura &amp; Nearby Areas</b><span>Kasganj, Uttar Pradesh</span></div>
-    </section>
+    <!-- Trust Strip -->
+    <section class="trust" id="trustStrip" aria-label="Wholesale trust highlights"></section>
 
+    <!-- About + Distinct Buyer Segments -->
     <section id="about" class="section">
-      <div>
-        <span class="eyebrow">ABOUT TANYA AGENCY</span>
-        <h2>A wholesale business built on long-term distribution experience.</h2>
-      </div>
-      <p>Tanya Agency is a wholesale distribution business based in Sidhpura, Kasganj, Uttar Pradesh. We have been associated with Coca-Cola distribution for 25 years and Trimurti products for 6 years. We currently deal in Coca-Cola beverages, Red Bull and Trimurti building products, supplying retailers, contractors and businesses in the surrounding area.</p>
-    </section>
-
-    <section id="coca-cola" class="product-section red">
-      <img class="brand-watermark coca" src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca-Cola logo watermark" aria-hidden="true">
-      <div class="section-inner">
-        <div>
-          <span class="eyebrow">COCA-COLA DISTRIBUTION</span>
-          <h2>25 Years of Coca-Cola Distribution</h2>
-          <p>Wholesale distribution of Coca-Cola beverages for retailers and businesses in Sidhpura and nearby areas.</p>
-          <a class="btn light" href="#products">View Products</a>
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="eyebrow" data-i18n="about.eyebrow">ABOUT TANYA AGENCY</span>
+          <h2 data-i18n="about.heading">A wholesale business built on long-term distribution experience.</h2>
+          <p class="about-body" data-i18n="about.body">Tanya Agency is an established wholesale distribution business on Amanpur Road, near PR Inter College in Sidhpura, Kasganj, Uttar Pradesh. With 25 years in Coca-Cola distribution, 6 years with Trimurti building products, and Red Bull distribution launched in 2026, we supply genuine stock with dependable local service across surrounding towns and markets.</p>
         </div>
-        <div class="product-list">
-          <span role="button" tabindex="0" data-product="Coca-Cola">Coca-Cola</span>
-          <span role="button" tabindex="0" data-product="Thums Up">Thums Up</span>
-          <span role="button" tabindex="0" data-product="Sprite">Sprite</span>
-          <span role="button" tabindex="0" data-product="Fanta">Fanta</span>
-          <span role="button" tabindex="0" data-product="Limca">Limca</span>
-          <span role="button" tabindex="0" data-product="Maaza">Maaza</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="red-bull" class="product-section navy">
-      <img class="brand-watermark redbull" src="https://kwx34f0sv48hjozz.public.blob.vercel-storage.com/wordmark/redbull.com/1ce76872e8e47155144c8794cc597225.svg" alt="Red Bull logo watermark" aria-hidden="true">
-      <div class="section-inner">
-        <div>
-          <span class="eyebrow">RED BULL DISTRIBUTION</span>
-          <h2>Red Bull Wholesale Distribution</h2>
-          <p>Red Bull distribution through Tanya Agency, serving retailers and businesses in the local service area.</p>
-          <a class="btn light" href="#contact">Wholesale Enquiry</a>
-        </div>
-        <div class="single-product" role="button" tabindex="0" data-product="Red Bull Energy Drink">Red Bull Energy Drink</div>
-      </div>
-    </section>
-
-    <section id="trimurti" class="product-section green">
-      <img class="brand-watermark trimurti" src="https://cdn.brandfetch.io/idjM8r48Qa/w/1157/h/650/theme/dark/logo.png?c=1bxid64Mup7aczewSAYMX&t=1769089947362" alt="Trimurti logo watermark" aria-hidden="true">
-      <div class="section-inner">
-        <div>
-          <span class="eyebrow">TRIMURTI BUILDING PRODUCTS</span>
-          <h2>6 Years with Trimurti Products</h2>
-          <p>Wholesale distribution of Trimurti building products for retailers, contractors and businesses.</p>
-          <a class="btn light" href="#products">View Products</a>
-        </div>
-        <div class="product-list">
-          <span role="button" tabindex="0" data-product="Trimurti Wall Putty">Wall Putty</span>
-          <span role="button" tabindex="0" data-product="Trimurti POP">POP</span>
-          <span role="button" tabindex="0" data-product="Trimurti White Cement">White Cement</span>
-          <span role="button" tabindex="0" data-product="Trimurti Tile Adhesive">Tile Adhesive</span>
-          <span role="button" tabindex="0" data-product="Trimurti White Wash">White Wash</span>
+        <div class="segment-grid reveal">
+          <article class="segment-card beverage">
+            <span class="segment-pill" data-i18n="about.seg1Badge">Beverage Wholesale</span>
+            <h3 data-i18n="about.seg1Title">Retailers, Food Outlets &amp; Events</h3>
+            <p data-i18n="about.seg1Desc">Coca-Cola, Thums Up, Sprite, Fanta, Limca, Maaza &amp; Red Bull — stocked in RGB crates, PET cases &amp; 24-can trays for shops, dhabas, caterers, and functions.</p>
+            <button type="button" class="segment-link" data-jump-filter="coca-cola">
+              <span data-i18n="about.seg1Cta">Shop Beverages</span> →
+            </button>
+          </article>
+          <article class="segment-card building">
+            <span class="segment-pill" data-i18n="about.seg2Badge">Building Material Wholesale</span>
+            <h3 data-i18n="about.seg2Title">Contractors &amp; Hardware Stores</h3>
+            <p data-i18n="about.seg2Desc">Trimurti Wall Putty, POP, White Cement, Tile Adhesive &amp; White Wash — supplied in bulk bags for hardware dealers, masons, painters, and construction sites.</p>
+            <button type="button" class="segment-link" data-jump-filter="trimurti">
+              <span data-i18n="about.seg2Cta">Shop Trimurti</span> →
+            </button>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- Concise Brand Trust Highlights (no duplicated product grids) -->
+    <div class="section-alt-wrap">
+      <section id="brands" class="section section-tight">
+        <div class="section-header center reveal">
+          <span class="eyebrow" data-i18n="brands.eyebrow">DISTRIBUTION PARTNERS</span>
+          <h2 data-i18n="brands.heading">Three Strong Brands Under One Roof</h2>
+          <p data-i18n="brands.subtitle">Explore our core distribution lines below. Use the filterable catalog further down to browse all 12 wholesale products with pack sizes.</p>
+        </div>
+        <div class="brands-grid" id="brandsGrid"></div>
+      </section>
+    </div>
+
+    <!-- Single Unified Filterable Wholesale Product Catalog -->
     <section id="products" class="section">
-      <div class="center">
-        <span class="eyebrow">OUR PRODUCTS</span>
-        <h2>Wholesale Product Range</h2>
-        <p>Explore our wholesale categories and individual products. Click any card for product details and wholesale enquiry.</p>
+      <div class="section-header center reveal">
+        <span class="eyebrow" data-i18n="catalog.eyebrow">WHOLESALE PRODUCT CATALOG</span>
+        <h2 data-i18n="catalog.heading">All Products — Filter by Brand</h2>
+        <p data-i18n="catalog.subtitle">Tap any product to check available wholesale pack sizes, add your approximate quantity, and send an instant enquiry on WhatsApp.</p>
       </div>
-      <div class="cards">
-        <article class="clickable-card" role="button" tabindex="0" data-product="Coca-Cola Beverages"><img class="card-product-image company-logo-image" src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca-Cola official logo"><h3>Coca-Cola Beverages</h3><p class="category-description">Coca-Cola, Thums Up, Sprite, Fanta, Limca and Maaza.</p></article>
-        <article class="clickable-card" role="button" tabindex="0" data-product="Red Bull Energy Drink"><img class="card-product-image company-logo-image" src="https://upload.wikimedia.org/wikipedia/commons/9/91/Logo_of_Red_bull.svg" alt="Red Bull official logo"><h3>Red Bull</h3><p class="category-description">Red Bull Energy Drink wholesale distribution.</p></article>
-        <article class="clickable-card" role="button" tabindex="0" data-product="Trimurti Building Materials"><img class="card-product-image company-logo-image" src="https://msmemart.com/upload/memberprofiles/169365547499816927.jpg" alt="Trimurti Wall Care Products logo"><h3>Trimurti Wall Products</h3><p class="category-description">Wall Putty, POP, White Cement, Tile Adhesive and White Wash.</p></article>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter products by brand" id="filterTabs"></div>
+        <span class="catalog-status" id="catalogStatus" aria-live="polite"></span>
       </div>
-      <div class="individual-products-heading">
-        <span class="eyebrow">INDIVIDUAL PRODUCTS</span>
-        <h3>All Products</h3>
-      </div>
-      <div class="individual-products">
-        <span class="product-item" role="button" tabindex="0" data-product="Coca-Cola"><img class="product-thumb" src="https://pngimg.com/d/coca_cola_PNG8917.png" alt="Coca-Cola product image" loading="lazy"><span>Coca-Cola</span></span>
-        <span class="product-item" role="button" tabindex="0" data-product="Thums Up"><img class="product-thumb" src="https://w7.pngwing.com/pngs/945/391/png-transparent-thums-up-soda-bottle-illustration-coca-cola-fizzy-drinks-beer-pepsi-cold-drink-beer-bottle-cola-cola-wars.png" alt="Thums Up product image" loading="lazy"><span>Thums Up</span></span>
-        <span class="product-item" role="button" tabindex="0" data-product="Sprite"><img class="product-thumb" src="https://www.vishalmegamart.com/on/demandware.static/-/Sites-vmm-fmcg-master-catalog/default/dw768c4179/images/large/1310014961.jpg" alt="Sprite product image" loading="lazy"><span>Sprite</span></span>
-        <span class="product-item" role="button" tabindex="0" data-product="Fanta"><img class="product-thumb" src="https://cdn.grofers.com/cdn-cgi/image/f%3Dauto%2Cfit%3Dscale-down%2Cq%3D70%2Cmetadata%3Dnone%2Cw%3D1080/da/cms-assets/cms/product/rc-upload-1772682797673-145.png?bg_token=color.background.quaternary" alt="Fanta product image" loading="lazy"><span>Fanta</span></span>
-        <span class="product-item" role="button" tabindex="0" data-product="Limca"><img class="product-thumb" src="https://www.indiaathome.com.au/cdn/shop/files/Limca_750ml.png?v=1771592313" alt="Limca product image" loading="lazy"><span>Limca</span></span>
-        <span class="product-item" role="button" tabindex="0" data-product="Maaza"><img class="product-thumb" src="https://www.starquik.com/cdn/shop/files/SQ105002_FOP_a82b4638-54be-4ec2-b184-e9f1d1856dd4.jpg?v=1776846191" alt="Maaza product image" loading="lazy"><span>Maaza</span></span>
-        <span class="product-item" role="button" tabindex="0" data-product="Red Bull Energy Drink"><img class="product-thumb" src="https://images.apollo247.in/pub/media/catalog/product/R/E/RED0287_2_1.jpg" alt="Red Bull Energy Drink product image" loading="lazy"><span>Red Bull Energy Drink</span></span>
-        <span class="product-item" role="button" tabindex="0" data-product="Trimurti Wall Putty"><img class="product-thumb" src="https://cpimg.tistatic.com/9059685/b/9/trimurti-20-kg-expert-wall-putty.jpg" alt="Trimurti Wall Putty product image" loading="lazy"><span>Wall Putty</span></span>
-        <span class="product-item" role="button" tabindex="0" data-product="Trimurti POP"><img class="product-thumb" src="https://cpimg.tistatic.com/09766315/b/6/extra-09766315.jpeg" alt="Trimurti POP product image" loading="lazy"><span>POP</span></span>
-        <span class="product-item" role="button" tabindex="0" data-product="Trimurti White Cement"><img class="product-thumb" src="https://cpimg.tistatic.com/9810529/b/8/trimurti-50-kg-decorative-white-cement.jpeg" alt="Trimurti White Cement product image" loading="lazy"><span>White Cement</span></span>
-        <span class="product-item" role="button" tabindex="0" data-product="Trimurti Tile Adhesive"><img class="product-thumb" src="https://cpimg.tistatic.com/10435524/b/5/extra-10435524.jpeg" alt="Trimurti Tile Adhesive product image" loading="lazy"><span>Tile Adhesive</span></span>
-        <span class="product-item" role="button" tabindex="0" data-product="Trimurti White Wash"><img class="product-thumb" src="https://cpimg.tistatic.com/11711319/b/4/Trimurti-10Kg-Pearl-White-Wash.png" alt="Trimurti White Wash product image" loading="lazy"><span>White Wash</span></span>
-      </div>
-      <div class="products-cta">
-        <p>Need wholesale pricing or availability?</p>
+
+      <div class="catalog-grid" id="catalogGrid" role="tabpanel" aria-live="polite"></div>
+
+      <div class="products-cta reveal">
+        <h3 data-i18n="catalog.ctaTitle">Need today's wholesale rate list or bulk availability?</h3>
+        <p data-i18n="catalog.ctaSub">Speak directly with Tanya Agency or message us your item list on WhatsApp.</p>
         <div class="products-cta-actions">
-          <a class="btn primary" href="tel:+919557495828">Call for Wholesale Enquiry</a>
-          <a class="btn whatsapp" href="https://wa.me/919557495828" target="_blank" rel="noopener">WhatsApp Wholesale Enquiry</a>
+          <a class="btn brand-solid" href="tel:+919557495828" data-i18n="catalog.ctaCall">Call 9557495828</a>
+          <a class="btn whatsapp" href="https://wa.me/919557495828?text=Hello%20Tanya%20Agency%2C%20please%20share%20today%27s%20wholesale%20rate%20list%20and%20availability." target="_blank" rel="noopener" data-i18n="catalog.ctaWa">WhatsApp Wholesale Enquiry</a>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="contact">
-      <div>
-        <span class="eyebrow">CONTACT</span>
-        <h2>Talk to Tanya Agency</h2>
-        <p>Sidhpura, Kasganj, Uttar Pradesh</p>
-        <p><strong>Phone:</strong> 9557495828</p>
+    <!-- Warehouse & Supply Showcase
+         To show real godown/stock photos: drop .jpg/.webp files inside /assets/warehouse/
+         (godown-exterior.jpg, coca-cola-stock.jpg, red-bull-trays.jpg, trimurti-bags.jpg)
+         and set photoSrc in data/products.js -> window.TANYA_WAREHOUSE. -->
+    <div class="section-alt-wrap">
+      <section id="warehouse" class="section section-tight">
+        <div class="section-header center reveal">
+          <span class="eyebrow" data-i18n="warehouse.eyebrow">OUR WAREHOUSE &amp; SUPPLY</span>
+          <h2 data-i18n="warehouse.heading">Ready Stock &amp; Local Dispatch</h2>
+          <p data-i18n="warehouse.subtitle">Clean, organized storage at our Sidhpura godown ensures quick pickup and reliable wholesale supply for local shops and construction sites.</p>
+        </div>
+        <div class="warehouse-grid" id="warehouseGrid"></div>
+        <p class="warehouse-note reveal" data-i18n="warehouse.note">Visiting for bulk pickup? Call ahead on 9557495828 so our team keeps your crates, trays, or bags ready at the loading point.</p>
+      </section>
+    </div>
+
+    <!-- Collapsible B2B FAQ Accordion -->
+    <section id="faq" class="section">
+      <div class="section-header center reveal">
+        <span class="eyebrow" data-i18n="faq.eyebrow">WHOLESALE FAQ</span>
+        <h2 data-i18n="faq.heading">Frequently Asked Questions</h2>
+        <p data-i18n="faq.subtitle">Quick answers for new shopkeepers, event buyers, contractors, and hardware dealers.</p>
       </div>
-      <div class="contact-actions">
-        <a class="btn primary" href="tel:+919557495828">Call 9557495828</a>
-        <a class="btn whatsapp" href="https://wa.me/919557495828" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn light" href="https://maps.app.goo.gl/rcnekM3DYBApqjBEA?g_st=ac" target="_blank" rel="noopener">Open Google Maps</a>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+    <!-- Contact, Business Details & Service Areas -->
+    <section id="contact" class="contact">
+      <div class="contact-inner">
+        <div class="reveal">
+          <span class="eyebrow" data-i18n="contact.eyebrow">CONTACT &amp; LOCATION</span>
+          <h2 data-i18n="contact.heading">Talk to Tanya Agency</h2>
+          <p class="contact-subtitle" data-i18n="contact.subtitle">Visit our godown, call directly, or share your wholesale order list on WhatsApp.</p>
+
+          <div class="contact-grid is-three" id="contactGrid">
+            <div class="contact-info-card">
+              <span class="label" data-i18n="contact.addressLabel">Shop / Godown Address</span>
+              <p id="contactAddress">Amanpur Road, near PR Inter College, Sidhpura, Kasganj, UP - 207246</p>
+            </div>
+            <div class="contact-info-card">
+              <span class="label" data-i18n="contact.hoursLabel">Business Timings</span>
+              <p id="contactHours">Monday - Sunday, 8:00 AM - 8:00 PM</p>
+            </div>
+            <div class="contact-info-card">
+              <span class="label" data-i18n="contact.phoneLabel">Phone / WhatsApp</span>
+              <a href="tel:+919557495828">9557495828</a>
+            </div>
+            <div class="contact-info-card" id="contactEmailCard" hidden>
+              <span class="label" data-i18n="contact.emailLabel">Business Email</span>
+              <a id="contactEmailLink" href="#"></a>
+            </div>
+          </div>
+
+          <div class="service-areas-box">
+            <span class="service-areas-label" data-i18n="contact.areasLabel">Delivery &amp; Service Areas</span>
+            <div class="area-tags" id="serviceAreasTags"></div>
+          </div>
+        </div>
+
+        <div class="contact-actions-panel reveal">
+          <a class="btn primary" href="tel:+919557495828" data-i18n="contact.callBtn">Call 9557495828</a>
+          <a class="btn whatsapp" href="https://wa.me/919557495828?text=Hello%20Tanya%20Agency%2C%20I%20would%20like%20to%20place%20a%20wholesale%20enquiry." target="_blank" rel="noopener" data-i18n="contact.whatsappBtn">WhatsApp Us</a>
+          <a class="btn light" href="https://maps.app.goo.gl/rcnekM3DYBApqjBEA?g_st=ac" target="_blank" rel="noopener" data-i18n="contact.mapsBtn">Open Google Maps</a>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Tanya Agency" width="54" height="48">
+        <div>
+          <p class="footer-copy" data-i18n="footer.copyright">© 2026 Tanya Agency • Sidhpura, Kasganj, Uttar Pradesh</p>
+          <p class="footer-disclaimer" data-i18n="footer.disclaimer">All brand names and logos are trademarks of their respective owners.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#products" data-i18n="nav.products">Products</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Quick-Action Bar -->
+  <div class="mobile-bar" aria-label="Quick contact actions">
+    <a class="btn brand-solid" href="tel:+919557495828" data-i18n="mobileBar.call">Call 9557495828</a>
+    <a class="btn whatsapp" href="https://wa.me/919557495828?text=Hello%20Tanya%20Agency%2C%20I%20want%20to%20enquire%20about%20wholesale%20rates." target="_blank" rel="noopener" data-i18n="mobileBar.whatsapp">WhatsApp</a>
+  </div>
+
+  <!-- Upgraded Product & WhatsApp Enquiry Modal -->
   <div class="product-modal" id="productModal" aria-hidden="true">
     <div class="product-modal-card" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
-      <button class="product-modal-close" type="button" aria-label="Close">×</button>
-      <img class="product-modal-image" id="productModalImage" src="" alt="Product image">
-      <h2 id="productModalTitle"></h2>
-      <p id="productModalDescription"></p>
-      <div style="display:grid;gap:10px;margin:14px 0;text-align:left">
-        <label for="customerName" style="font-weight:700;font-size:14px">Your Name</label>
-        <input id="customerName" type="text" autocomplete="name" placeholder="Enter your name" style="width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:10px;font:inherit;box-sizing:border-box">
-        <small id="locationStatus" style="font-size:12px;opacity:.75">Your location can be added to the WhatsApp message after you allow location access.</small>
+      <button class="product-modal-close" id="modalCloseBtn" type="button" aria-label="Close product dialog" data-i18n-aria="modal.closeAria">×</button>
+
+      <div class="modal-header">
+        <div class="modal-thumb" id="modalThumbWrap">
+          <img id="productModalImage" src="" alt="Product image">
+        </div>
+        <div class="modal-title-group">
+          <span class="brand-chip" id="modalBrandChip"></span>
+          <h2 id="productModalTitle"></h2>
+          <span class="segment-mini" id="modalSegmentLabel" style="display:inline-block"></span>
+        </div>
       </div>
+
+      <p class="modal-desc" id="productModalDescription"></p>
+
+      <div class="modal-form">
+        <div>
+          <span class="field-label" data-i18n="modal.packLabel">Pack Size (optional)</span>
+          <div class="pack-pills" id="modalPackPills" role="radiogroup" aria-label="Select pack size"></div>
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="customerName" data-i18n="modal.nameLabel">Your Name</label>
+            <input class="modal-input" id="customerName" type="text" autocomplete="name" placeholder="Enter your name" data-i18n-placeholder="modal.namePlaceholder">
+          </div>
+          <div>
+            <label class="field-label" for="approxQty" data-i18n="modal.qtyLabel">Approx. Quantity (optional)</label>
+            <div class="qty-input-wrap">
+              <input id="approxQty" type="text" inputmode="numeric" placeholder="e.g. 10">
+              <span class="qty-unit-badge" id="qtyUnitBadge">Crates</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="shopName" data-i18n="modal.shopLabel">Shop / Business Name (optional)</label>
+          <input class="modal-input" id="shopName" type="text" autocomplete="organization" placeholder="e.g. Gupta Kirana / Sharma Hardware" data-i18n-placeholder="modal.shopPlaceholder">
+        </div>
+
+        <div class="location-box">
+          <div class="location-row">
+            <span class="field-label" style="margin:0" data-i18n="modal.locationTitle">Live GPS Location (optional)</span>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button type="button" class="location-btn" id="locationBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="locationBtnLabel">Attach My Location</span>
+              </button>
+              <button type="button" class="location-clear-btn" id="locationClearBtn" hidden data-i18n="modal.locationClearBtn">Remove</button>
+            </div>
+          </div>
+          <small class="location-status" id="locationStatus"></small>
+        </div>
+
+        <details class="msg-preview" id="msgPreviewDetails">
+          <summary data-i18n="modal.previewToggle">Preview WhatsApp message</summary>
+          <pre id="msgPreviewText"></pre>
+        </details>
+      </div>
+
       <div class="product-modal-actions">
-        <a class="btn primary" href="tel:+919557495828">Call Now</a>
-        <a class="btn whatsapp" id="productWhatsApp" href="https://wa.me/919557495828" target="_blank" rel="noopener">WhatsApp Enquiry</a>
+        <a class="btn light" href="tel:+919557495828" data-i18n="modal.callBtn">Call Now</a>
+        <a class="btn whatsapp" id="productWhatsApp" href="https://wa.me/919557495828" target="_blank" rel="noopener" data-i18n="modal.whatsappBtn">Send on WhatsApp</a>
       </div>
-      <p class="product-modal-note">Wholesale supply for retailers, contractors and businesses in Sidhpura and nearby areas.</p>
+
+      <p class="product-modal-note" data-i18n="modal.note">Wholesale supply for retailers, food outlets, events, contractors &amp; hardware stores.</p>
     </div>
   </div>
 
-  <footer>
-    <img src="logo.png" alt="Tanya Agency">
-    <p>© 2026 Tanya Agency • Sidhpura, Kasganj, Uttar Pradesh</p>
-  </footer>
-
-  <script>
-    const productImages = {
-      "Coca-Cola": "https://pngimg.com/d/coca_cola_PNG8917.png",
-      "Thums Up": "https://w7.pngwing.com/pngs/945/391/png-transparent-thums-up-soda-bottle-illustration-coca-cola-fizzy-drinks-beer-pepsi-cold-drink-beer-bottle-cola-cola-wars.png",
-      "Sprite": "https://www.vishalmegamart.com/on/demandware.static/-/Sites-vmm-fmcg-master-catalog/default/dw768c4179/images/large/1310014961.jpg",
-      "Fanta": "https://cdn.grofers.com/cdn-cgi/image/f%3Dauto%2Cfit%3Dscale-down%2Cq%3D70%2Cmetadata%3Dnone%2Cw%3D1080/da/cms-assets/cms/product/rc-upload-1772682797673-145.png?bg_token=color.background.quaternary",
-      "Limca": "https://www.indiaathome.com.au/cdn/shop/files/Limca_750ml.png?v=1771592313",
-      "Maaza": "https://www.starquik.com/cdn/shop/files/SQ105002_FOP_a82b4638-54be-4ec2-b184-e9f1d1856dd4.jpg?v=1776846191",
-      "Red Bull Energy Drink": "https://images.apollo247.in/pub/media/catalog/product/R/E/RED0287_2_1.jpg",
-      "Trimurti Wall Putty": "https://cpimg.tistatic.com/9059685/b/9/trimurti-20-kg-expert-wall-putty.jpg",
-      "Trimurti POP": "https://cpimg.tistatic.com/09766315/b/6/extra-09766315.jpeg",
-      "Trimurti White Cement": "https://cpimg.tistatic.com/9810529/b/8/trimurti-50-kg-decorative-white-cement.jpeg",
-      "Trimurti Tile Adhesive": "https://cpimg.tistatic.com/10435524/b/5/extra-10435524.jpeg",
-      "Trimurti White Wash": "https://cpimg.tistatic.com/11711319/b/4/Trimurti-10Kg-Pearl-White-Wash.png",
-      "Coca-Cola Beverages": "https://pngimg.com/d/coca_cola_PNG8917.png",
-      "Trimurti Building Materials": "https://cpimg.tistatic.com/9810529/b/8/trimurti-50-kg-decorative-white-cement.jpeg"
-    };
-
-    const productInfo = {
-      "Coca-Cola": "Coca-Cola beverage available through Tanya Agency, Sidhpura. Wholesale distribution for retailers and businesses in Sidhpura and nearby areas.",
-      "Thums Up": "Thums Up beverage available through Tanya Agency, Sidhpura. Wholesale distribution for retailers and businesses in Sidhpura and nearby areas.",
-      "Sprite": "Sprite beverage available through Tanya Agency, Sidhpura. Wholesale distribution for retailers and businesses in Sidhpura and nearby areas.",
-      "Fanta": "Fanta beverage available through Tanya Agency, Sidhpura. Wholesale distribution for retailers and businesses in Sidhpura and nearby areas.",
-      "Limca": "Limca beverage available through Tanya Agency, Sidhpura. Wholesale distribution for retailers and businesses in Sidhpura and nearby areas.",
-      "Maaza": "Maaza beverage available through Tanya Agency, Sidhpura. Wholesale distribution for retailers and businesses in Sidhpura and nearby areas.",
-      "Red Bull Energy Drink": "Red Bull Energy Drink available through Tanya Agency, Sidhpura. Wholesale distribution for retailers and businesses in Sidhpura and nearby areas.",
-      "Trimurti Wall Putty": "Trimurti Wall Putty available through Tanya Agency, Sidhpura. Wholesale distribution for retailers, contractors and businesses in Sidhpura and nearby areas. Tanya Agency has been associated with Trimurti products for 6 years.",
-      "Trimurti POP": "Trimurti POP available through Tanya Agency, Sidhpura. Wholesale distribution for retailers, contractors and businesses in Sidhpura and nearby areas. Tanya Agency has been associated with Trimurti products for 6 years.",
-      "Trimurti White Cement": "Trimurti White Cement available through Tanya Agency, Sidhpura. Wholesale distribution for retailers, contractors and businesses in Sidhpura and nearby areas. Tanya Agency has been associated with Trimurti products for 6 years.",
-      "Trimurti Tile Adhesive": "Trimurti Tile Adhesive available through Tanya Agency, Sidhpura. Wholesale distribution for retailers, contractors and businesses in Sidhpura and nearby areas. Tanya Agency has been associated with Trimurti products for 6 years.",
-      "Trimurti White Wash": "Trimurti White Wash available through Tanya Agency, Sidhpura. Wholesale distribution for retailers, contractors and businesses in Sidhpura and nearby areas. Tanya Agency has been associated with Trimurti products for 6 years.",
-      "Coca-Cola Beverages": "Coca-Cola, Thums Up, Sprite, Fanta, Limca and Maaza are available through Tanya Agency, Sidhpura for wholesale distribution to retailers and businesses.",
-      "Trimurti Building Materials": "Trimurti building materials including Wall Putty, POP, White Cement, Tile Adhesive and White Wash are available through Tanya Agency, Sidhpura for wholesale supply."
-    };
-
-    const modal = document.getElementById('productModal');
-    const title = document.getElementById('productModalTitle');
-    const description = document.getElementById('productModalDescription');
-    const modalImage = document.getElementById('productModalImage');
-    const productWhatsApp = document.getElementById('productWhatsApp');
-    const customerName = document.getElementById('customerName');
-    const locationStatus = document.getElementById('locationStatus');
-    let activeProductName = '';
-    let customerLocation = null;
-
-    document.querySelectorAll('[data-product]').forEach((el) => {
-      const name = el.dataset.product;
-      const src = productImages[name];
-      if (!src) return;
-      if (el.classList.contains('clickable-card')) {
-        // Company cards already contain their official logo; keep the logo instead of replacing it with a product photo.
-      } else if (!el.querySelector('.product-thumb')) {
-        const img = document.createElement('img');
-        img.className = 'product-thumb';
-        img.src = src;
-        img.alt = name + ' product image';
-        img.loading = 'lazy';
-        el.prepend(img);
-      }
-    });
-
-    function openProduct(name) {
-      title.textContent = name;
-      modalImage.src = productImages[name] || productImages['Coca-Cola Beverages'];
-      modalImage.alt = name + ' product image';
-      description.textContent = productInfo[name] || (name + " available through Tanya Agency, Sidhpura. Contact us for wholesale availability and enquiry.");
-      activeProductName = name;
-      customerLocation = null;
-      locationStatus.textContent = 'Your location can be added to the WhatsApp message after you allow location access.';
-      const savedName = localStorage.getItem('tanyaCustomerName');
-      if (savedName && !customerName.value) customerName.value = savedName;
-      productWhatsApp.href = `https://wa.me/919557495828?text=${encodeURIComponent(`Hello Tanya Agency, I want to enquire about ${name}. Please share the wholesale price and availability.`)}`;
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-
-    productWhatsApp.addEventListener('click', function(e) {
-      e.preventDefault();
-      const name = customerName.value.trim();
-      if (name) localStorage.setItem('tanyaCustomerName', name);
-
-      const openWhatsApp = (locationText = '') => {
-        const customer = name || 'Customer';
-        const message = `Hello Tanya Agency, I want to enquire about ${activeProductName}.\n\nCustomer Name: ${customer}${locationText ? `\nLocation: ${locationText}` : ''}\n\nPlease share the wholesale price and availability.`;
-        window.open(`https://wa.me/919557495828?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-      };
-
-      if (!navigator.geolocation) {
-        locationStatus.textContent = 'Location is not supported by this browser. Enquiry will be sent without location.';
-        openWhatsApp();
-        return;
-      }
-
-      locationStatus.textContent = 'Getting your location…';
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          customerLocation = position.coords;
-          const mapsLink = `https://www.google.com/maps?q=${position.coords.latitude},${position.coords.longitude}`;
-          locationStatus.textContent = 'Location added to the WhatsApp message.';
-          openWhatsApp(mapsLink);
-        },
-        () => {
-          locationStatus.textContent = 'Location permission was not given. Enquiry will be sent without location.';
-          openWhatsApp();
-        },
-        { enableHighAccuracy: true, timeout: 8000, maximumAge: 300000 }
-      );
-    });
-
-    function closeProduct() {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    document.querySelectorAll('[data-product]').forEach((el) => {
-      el.addEventListener('click', () => openProduct(el.dataset.product));
-      el.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openProduct(el.dataset.product);
-        }
-      });
-    });
-
-    document.querySelector('.product-modal-close').addEventListener('click', closeProduct);
-    modal.addEventListener('click', (event) => { if (event.target === modal) closeProduct(); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeProduct(); });
-
-
-    // Scroll reveal + animated counters + active navigation
-    const revealItems = document.querySelectorAll('.trust>div,.section>div,.section>p,.product-section .section-inner>div,.contact>div,.cards .clickable-card');
-    revealItems.forEach(el=>el.classList.add('reveal'));
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          entry.target.classList.add('in-view');
-          io.unobserve(entry.target);
-        }
-      });
-    },{threshold:.14,rootMargin:'0px 0px -50px 0px'});
-    revealItems.forEach(el=>io.observe(el));
-    document.querySelectorAll('.product-section').forEach(sec=>io.observe(sec));
-
-    const nav=document.querySelector('.nav');
-    const onScroll=()=>nav && nav.classList.toggle('scrolled',window.scrollY>30);
-    onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
-
-    // Count-up numbers when the stats enter the screen
-    const counters=document.querySelectorAll('.stats strong');
-    const counterObserver=new IntersectionObserver((entries)=>{
-      entries.forEach(entry=>{
-        if(!entry.isIntersecting) return;
-        const el=entry.target, target=parseInt(el.textContent.replace(/\D/g,''),10)||0;
-        const duration=1100, start=performance.now();
-        const tick=(now)=>{
-          const p=Math.min((now-start)/duration,1), eased=1-Math.pow(1-p,3);
-          el.textContent=Math.round(target*eased);
-          if(p<1) requestAnimationFrame(tick); else el.textContent=target;
-        };
-        requestAnimationFrame(tick); counterObserver.unobserve(el);
-      });
-    },{threshold:.8});
-    counters.forEach(el=>counterObserver.observe(el));
-  </script>
+  <!-- Editable Data Configs + Translations + App Script (classic defer for file:// & Vercel compatibility) -->
+  <script defer src="data/products.js"></script>
+  <script defer src="data/translations.js"></script>
+  <script defer src="app.js"></script>
 </body>
 </html>
