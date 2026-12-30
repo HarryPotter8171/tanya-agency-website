@@ -11,6 +11,13 @@ window.TANYA_I18N = {
     announcement: {
       dismissAria: "Dismiss announcement",
     },
+    festive: {
+      bannerText:
+        "Merry Christmas & Happy New Year {year}! Wishing our retailers, contractors & families prosperity.",
+      bannerCta: "Book Bulk Orders",
+      heroPill: "Season's Greetings • Happy New Year {year}",
+      footerWish: "Wishing you a joyful & prosperous New Year {year}!",
+    },
     status: {
       openNow: "Open Now • Closes 8:00 PM IST",
       closedOpensSoon: "Closed Now • Opens at 8:00 AM IST",
@@ -232,6 +239,13 @@ window.TANYA_I18N = {
     pageTitle: "तान्या एजेंसी | कोका-कोला, रेड बुल और त्रिमूर्ति थोक डिस्ट्रीब्यूटर, सिढ़पुरा",
     announcement: {
       dismissAria: "सूचना बंद करें",
+    },
+    festive: {
+      bannerText:
+        "क्रिसमस एवं नव वर्ष {year} की हार्दिक शुभकामनाएं! सभी दुकानदारों, ठेकेदारों व परिवारों को शुभ नव वर्ष।",
+      bannerCta: "थोक ऑर्डर बुक करें",
+      heroPill: "क्रिसमस व नव वर्ष {year} की शुभकामनाएं",
+      footerWish: "आप सभी को सुख, समृद्धि एवं नव वर्ष {year} की हार्दिक शुभकामनाएं!",
     },
     status: {
       openNow: "अभी खुला है • रात 8:00 बजे तक",

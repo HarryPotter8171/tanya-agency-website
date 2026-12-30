@@ -39,6 +39,17 @@ window.TANYA_CONFIG = {
     ctaHi: "ऑर्डर लिस्ट बनाएं",
     ctaTarget: "#products",
   },
+  /**
+   * Seasonal Festive Theme — One-Flag Toggle
+   * Flip `enabled: false` anytime to turn off the entire Christmas & New Year theme.
+   */
+  festiveTheme: {
+    enabled: true,
+    snowfall: true,
+    santaAccents: true,
+    festiveLights: true,
+    yearLabel: "2027",
+  },
   address: {
     street: "Amanpur Road, near PR Inter College",
     locality: "Sidhpura",

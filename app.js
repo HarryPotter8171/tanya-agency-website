@@ -147,7 +147,24 @@
     if (!bar || !textEl || !ctaEl) return;
 
     const ann = CONFIG.announcement;
+    const festive = getFestiveConfig();
     const dismissed = loadStorage("tanyaAnnouncementDismissed", true) === "1";
+
+    if (festive.enabled) {
+      if (dismissed) {
+        bar.hidden = true;
+        return;
+      }
+      const bannerTpl = t("festive.bannerText") || "Merry Christmas & Happy New Year {year}!";
+      textEl.textContent = `🎄 ${bannerTpl.replace("{year}", festive.yearLabel)}`;
+      const ctaText = t("festive.bannerCta") || "Book Bulk Orders";
+      ctaEl.textContent = ctaText;
+      ctaEl.href = (ann && ann.ctaTarget) || "#products";
+      ctaEl.hidden = false;
+      bar.hidden = false;
+      return;
+    }
+
     if (!ann || !ann.enabled || dismissed) {
       bar.hidden = true;
       return;
@@ -164,6 +181,146 @@
       ctaEl.hidden = true;
     }
     bar.hidden = false;
+  }
+
+  /* ---------------- Classy Christmas & New Year Festive Theme ---------------- */
+  const SANTA_HAT_SVG =
+    '<svg viewBox="0 0 80 64" fill="none" aria-hidden="true">' +
+    '<path d="M12 48 C14 22, 34 8, 56 14 C65 16, 70 23, 66 28 C61 23, 52 24, 48 31 C56 36, 60 44, 58 48 Z" fill="#d90429" stroke="#8d0016" stroke-width="1.5"/>' +
+    '<path d="M22 36 C26 24, 38 17, 50 18" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round"/>' +
+    '<rect x="7" y="45" width="56" height="12" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>' +
+    '<circle cx="67" cy="27" r="7.5" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>' +
+    '</svg>';
+
+  const HOLLY_SVG =
+    '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+    '<path d="M24 26 C16 14, 6 16, 4 24 C10 26, 12 34, 24 28 Z" fill="#0b6d43" stroke="#064e30" stroke-width="1.2"/>' +
+    '<path d="M24 26 C32 14, 42 16, 44 24 C38 26, 36 34, 24 28 Z" fill="#15803d" stroke="#064e30" stroke-width="1.2"/>' +
+    '<circle cx="24" cy="25" r="4" fill="#d90429"/>' +
+    '<circle cx="19" cy="29" r="3.5" fill="#ef233c"/>' +
+    '<circle cx="29" cy="29" r="3.5" fill="#ef233c"/>' +
+    '<circle cx="23" cy="23.8" r="1" fill="rgba(255,255,255,0.7)"/>' +
+    '</svg>';
+
+  const SPARKLE_SVG =
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.4L20.5 10l-6.4 2.1L12 18.5l-2.1-6.4L3.5 10l6.4-1.6L12 2z"/></svg>';
+
+  function getFestiveConfig() {
+    const raw = CONFIG.festiveTheme || {};
+    return {
+      enabled: Boolean(raw.enabled),
+      snowfall: raw.snowfall !== false,
+      santaAccents: raw.santaAccents !== false,
+      festiveLights: raw.festiveLights !== false,
+      yearLabel: String(raw.yearLabel || "2027"),
+    };
+  }
+
+  function clearFestiveNodes() {
+    document.querySelectorAll(".festive-lights, .festive-snow-layer, .festive-santa-hat-nav, .festive-santa-hat-badge, .festive-holly-accent, .festive-hero-pill, .festive-footer-wish").forEach((el) => el.remove());
+    const brandLink = document.querySelector("header .brand");
+    if (brandLink) brandLink.classList.remove("festive-logo-wrap");
+  }
+
+  function renderFestiveTheme() {
+    const cfg = getFestiveConfig();
+    document.documentElement.classList.toggle("festive-active", cfg.enabled);
+    clearFestiveNodes();
+    if (!cfg.enabled) return;
+
+    // 1. Twinkling warm fairy lights along bottom edge of sticky header
+    const header = document.getElementById("siteHeader");
+    if (cfg.festiveLights && header) {
+      const lights = document.createElement("div");
+      lights.className = "festive-lights";
+      lights.setAttribute("aria-hidden", "true");
+      const palette = ["gold", "red", "frost", "green"];
+      const count = window.innerWidth <= 560 ? 12 : 24;
+      for (let i = 0; i < count; i++) {
+        const bulb = document.createElement("span");
+        bulb.className = `festive-bulb ${palette[i % palette.length]}`;
+        bulb.style.animationDelay = `${((i * 0.27) % 2.6).toFixed(2)}s`;
+        bulb.style.animationDuration = `${(2.1 + (i % 4) * 0.35).toFixed(2)}s`;
+        lights.appendChild(bulb);
+      }
+      header.appendChild(lights);
+    }
+
+    // 2. Classy Santa hat & holly accents + New Year greeting pill
+    if (cfg.santaAccents) {
+      const brandLink = document.querySelector("header .brand");
+      if (brandLink) {
+        brandLink.classList.add("festive-logo-wrap");
+        const hat = document.createElement("span");
+        hat.className = "festive-santa-hat-nav";
+        hat.setAttribute("aria-hidden", "true");
+        hat.innerHTML = SANTA_HAT_SVG;
+        brandLink.appendChild(hat);
+      }
+
+      const heroCard = document.querySelector(".hero-badge-card");
+      if (heroCard) {
+        const bigHat = document.createElement("span");
+        bigHat.className = "festive-santa-hat-badge";
+        bigHat.setAttribute("aria-hidden", "true");
+        bigHat.innerHTML = SANTA_HAT_SVG;
+        heroCard.appendChild(bigHat);
+
+        const holly = document.createElement("span");
+        holly.className = "festive-holly-accent";
+        holly.setAttribute("aria-hidden", "true");
+        holly.innerHTML = HOLLY_SVG;
+        heroCard.appendChild(holly);
+      }
+
+      const heroCopy = document.querySelector(".hero-copy");
+      if (heroCopy) {
+        const pill = document.createElement("div");
+        pill.className = "festive-hero-pill hero-stagger hero-s1";
+        const text = (t("festive.heroPill") || "Happy New Year {year}").replace("{year}", cfg.yearLabel);
+        pill.innerHTML = `${SPARKLE_SVG}<span>${escapeHtml(text)}</span>`;
+        heroCopy.insertBefore(pill, heroCopy.firstChild);
+      }
+    }
+
+    // 3. Subtle festive greeting line in footer
+    const footerBrandText = document.querySelector(".footer-brand > div");
+    if (footerBrandText) {
+      const wish = document.createElement("p");
+      wish.className = "festive-footer-wish";
+      const wishText = (t("festive.footerWish") || "Happy New Year {year}!").replace("{year}", cfg.yearLabel);
+      wish.textContent = `✨ ${wishText}`;
+      footerBrandText.appendChild(wish);
+    }
+
+    // 4. Lightweight GPU-composited snowfall overlay (disabled on reduced motion)
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (cfg.snowfall && !reducedMotion) {
+      const snow = document.createElement("div");
+      snow.className = "festive-snow-layer";
+      snow.setAttribute("aria-hidden", "true");
+      const flakes = window.innerWidth <= 560 ? 14 : 24;
+      for (let i = 0; i < flakes; i++) {
+        const f = document.createElement("span");
+        const isGlyph = i % 6 === 0;
+        f.className = `snowflake${isGlyph ? " glyph" : ""}`;
+        if (isGlyph) f.textContent = "❄";
+        const x = ((i * 37 + 9) % 98) + 1;
+        const size = isGlyph ? 10 + (i % 3) * 3 : 4 + (i % 4) * 1.6;
+        const dur = 11 + (i % 7) * 2.2;
+        const delay = -((i * 1.7) % 16);
+        const drift = (i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 10);
+        const alpha = (0.36 + (i % 4) * 0.12).toFixed(2);
+        f.style.setProperty("--x", `${x}%`);
+        f.style.setProperty("--size", `${size}px`);
+        f.style.setProperty("--dur", `${dur}s`);
+        f.style.setProperty("--delay", `${delay.toFixed(1)}s`);
+        f.style.setProperty("--drift", `${drift}px`);
+        f.style.setProperty("--alpha", alpha);
+        snow.appendChild(f);
+      }
+      document.body.appendChild(snow);
+    }
   }
 
   const announcementClose = document.getElementById("announcementClose");
@@ -1349,6 +1506,7 @@
     state.lang = lang === "hi" ? "hi" : "en";
     saveStorage("tanyaLang", state.lang);
     applyStaticTranslations();
+    renderFestiveTheme();
     renderAnnouncement();
     updateLiveStatus();
     renderTrustStrip();

@@ -2915,4 +2915,295 @@ footer {
     opacity: 1 !important;
     transform: none !important;
   }
+
+  .festive-snow-layer,
+  .festive-bulb {
+    animation: none !important;
+  }
+
+  .festive-snow-layer {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Classy Christmas & Happy New Year Festive Theme
+   Controlled by `TANYA_CONFIG.festiveTheme` in data/products.js.
+   Uses GPU-composited transform & opacity only; pointer-events: none.
+   ========================================================================== */
+html.festive-active .announcement-bar {
+  background: linear-gradient(90deg, #0b3b24 0%, #7a0000 50%, #0b3b24 100%);
+  border-bottom-color: rgba(245, 200, 76, 0.35);
+}
+
+html.festive-active .announcement-dot {
+  display: none;
+}
+
+html.festive-active .announcement-cta {
+  color: #ffe29a;
+}
+
+/* Subtle gold & emerald shimmer on hero when festive mode is on */
+html.festive-active .hero {
+  background:
+    radial-gradient(circle at 88% 14%, rgba(245, 200, 76, 0.16), transparent 28%),
+    radial-gradient(circle at 12% 92%, rgba(11, 109, 67, 0.24), transparent 32%),
+    linear-gradient(108deg, #4b0000 0%, #c40000 52%, #24030b 100%);
+}
+
+html.festive-active .hero-badge-card {
+  position: relative;
+  border-color: rgba(245, 200, 76, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 226, 154, 0.18) inset;
+}
+
+/* Subtle gold top hairline on brand cards in festive mode */
+html.festive-active .brand-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #f5c84c, #ffe29a, #f5c84c, transparent);
+  opacity: 0.85;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Festive Season's Greetings pill in Hero */
+.festive-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(245, 200, 76, 0.22), rgba(11, 109, 67, 0.36));
+  border: 1px solid rgba(255, 226, 154, 0.52);
+  color: #fff6db;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+.festive-hero-pill svg {
+  width: 15px;
+  height: 15px;
+  color: #ffe29a;
+  flex-shrink: 0;
+}
+
+/* Classy SVG Santa Hat accents */
+.festive-santa-hat-badge {
+  position: absolute;
+  top: -30px;
+  right: -22px;
+  width: 78px;
+  height: 62px;
+  transform: rotate(16deg);
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+}
+
+.brand.festive-logo-wrap {
+  position: relative;
+}
+
+.festive-santa-hat-nav {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  width: 30px;
+  height: 24px;
+  transform: rotate(18deg);
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+}
+
+.festive-holly-accent {
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
+}
+
+/* Warm twinkling fairy lights string tucked along bottom edge of sticky header */
+.festive-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding: 0 10px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.festive-lights::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(15, 23, 42, 0.32);
+}
+
+.festive-bulb {
+  position: relative;
+  width: 6px;
+  height: 9px;
+  border-radius: 50% 50% 55% 55%;
+  margin-top: 1px;
+  opacity: 0.9;
+  animation: bulbTwinkle 2.6s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.festive-bulb::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 1px;
+  width: 4px;
+  height: 3px;
+  border-radius: 1px;
+  background: #1e293b;
+}
+
+.festive-bulb.gold {
+  background: #ffe082;
+  box-shadow: 0 0 8px 1px rgba(255, 224, 130, 0.85);
+}
+
+.festive-bulb.red {
+  background: #ff6b6b;
+  box-shadow: 0 0 8px 1px rgba(255, 107, 107, 0.8);
+}
+
+.festive-bulb.green {
+  background: #4ade80;
+  box-shadow: 0 0 8px 1px rgba(74, 222, 128, 0.8);
+}
+
+.festive-bulb.frost {
+  background: #f8fafc;
+  box-shadow: 0 0 8px 1px rgba(248, 250, 252, 0.85);
+}
+
+@keyframes bulbTwinkle {
+  0%,
+  100% {
+    opacity: 0.98;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.86);
+  }
+}
+
+/* Lightweight GPU-composited snowfall overlay */
+.festive-snow-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 80;
+  contain: strict;
+}
+
+.snowflake {
+  position: absolute;
+  top: -18px;
+  left: var(--x, 50%);
+  width: var(--size, 6px);
+  height: var(--size, 6px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.55) 70%, rgba(255, 255, 255, 0) 100%);
+  opacity: var(--alpha, 0.6);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+  animation: snowFall var(--dur, 14s) linear var(--delay, 0s) infinite;
+  will-change: transform;
+}
+
+.snowflake.glyph {
+  width: auto;
+  height: auto;
+  background: none;
+  box-shadow: none;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--size, 12px);
+  line-height: 1;
+  text-shadow: 0 1px 4px rgba(17, 24, 39, 0.16);
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -4vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--drift, 24px), 52vh, 0) rotate(140deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 24px) * -0.5), 106vh, 0) rotate(280deg);
+  }
+}
+
+/* Footer festive wish line */
+.festive-footer-wish {
+  margin: 6px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--red-dark);
+  background: linear-gradient(90deg, rgba(201, 0, 0, 0.08), rgba(245, 200, 76, 0.2), rgba(11, 109, 67, 0.1));
+  border: 1px solid rgba(201, 0, 0, 0.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .festive-santa-hat-nav {
+    top: -8px;
+    right: -10px;
+    width: 24px;
+    height: 19px;
+  }
+
+  .festive-lights {
+    bottom: -6px;
+  }
+
+  .festive-bulb {
+    width: 5px;
+    height: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .festive-hero-pill {
+    font-size: 11.5px;
+    padding: 5px 11px;
+  }
+
+  .festive-footer-wish {
+    font-size: 11.5px;
+  }
 }
